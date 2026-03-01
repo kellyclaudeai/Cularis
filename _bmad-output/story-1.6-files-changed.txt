@@ -1,0 +1,72 @@
+Story 1.6: Apple Sign In - Files Changed
+=========================================
+
+Date: 2026-02-28
+Status: ✅ COMPLETE
+
+MODIFIED FILES:
+--------------
+
+1. Cularis/Services/AuthService.swift
+   - Added Apple Sign In methods
+   - Implemented ASAuthorizationControllerDelegate
+   - Added Keychain helpers
+   - Added Apple-specific error cases
+   Lines modified: ~238
+
+2. CularisTests/AuthServiceTests.swift
+   - Added 10 Apple Sign In unit tests
+   - Added import AuthenticationServices
+   Lines added: ~102
+
+NEW FILES:
+---------
+
+3. Cularis/Views/Auth/AppleSignInButton.swift
+   - SwiftUI button component for Apple Sign In
+   - Black and white style support
+   - Success/failure callbacks
+   Lines: 133
+
+4. Cularis/Views/Auth/README.md
+   - Comprehensive implementation documentation
+   - Usage examples and guides
+   Bytes: 9,184
+
+5. _bmad-output/story-1.6-completion.md
+   - Detailed completion report
+   - Acceptance criteria checklist
+   - Configuration requirements
+   Bytes: 13,944
+
+6. _bmad-output/story-1.6-summary.md
+   - Executive summary
+   - Technical highlights
+   - Next steps
+   Bytes: 8,688
+
+TOTAL IMPACT:
+------------
+Files modified: 2
+Files created: 4
+Lines of code: ~473
+Documentation: ~31,816 bytes
+Unit tests: 10
+
+KEY FEATURES IMPLEMENTED:
+------------------------
+✅ Apple Sign In button UI
+✅ ASAuthorizationController flow
+✅ Supabase token exchange
+✅ Keychain credential storage
+✅ Success/failure/cancellation handling
+✅ AuthService integration
+✅ Silent re-authentication
+✅ Comprehensive unit tests
+✅ Complete documentation
+
+ACCEPTANCE CRITERIA:
+-------------------
+✅ All 7 acceptance criteria met
+✅ Ready for code review
+✅ Ready for testing on physical device

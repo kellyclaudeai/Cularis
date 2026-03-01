@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=390">
+    <title>Cularis - Add Restaurant</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=DM+Sans:wght@400;600&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --background: #FAF6EF;
+            --surface: #FFFFFF;
+            --primary: #8B2635;
+            --primary-fg: #FFFFFF;
+            --accent: #C4973D;
+            --text: #1A1208;
+            --text-muted: #8B7B6A;
+            --border: #E8DED0;
+        }
+        
+        body {
+            width: 390px;
+            height: 844px;
+            background: var(--background);
+            font-family: 'DM Sans', -apple-system, system-ui, sans-serif;
+            color: var(--text);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .status-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 54px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            padding: 0 24px 8px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text);
+            z-index: 100;
+        }
+        
+        .status-left { display: flex; align-items: center; }
+        .time { letter-spacing: -0.3px; }
+        .status-right { display: flex; align-items: center; gap: 6px; }
+        .signal-dots { display: flex; gap: 2px; }
+        .signal-dots span { width: 3px; height: 3px; background: var(--text); border-radius: 50%; }
+        
+        .wifi { width: 15px; height: 11px; position: relative; }
+        .wifi::before, .wifi::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 2px solid var(--text);
+            border-bottom: none;
+            border-radius: 50% 50% 0 0;
+        }
+        .wifi::before { width: 14px; height: 10px; }
+        .wifi::after { width: 8px; height: 6px; }
+        
+        .battery {
+            width: 24px;
+            height: 11px;
+            border: 1.5px solid var(--text);
+            border-radius: 2.5px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 2px;
+        }
+        .battery::after {
+            content: '';
+            width: 2px;
+            height: 6px;
+            background: var(--text);
+            border-radius: 0 1px 1px 0;
+            position: absolute;
+            right: -3.5px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .battery-fill { height: 100%; background: var(--text); border-radius: 1px; width: 100%; }
+        
+        .nav-bar {
+            position: absolute;
+            top: 54px;
+            left: 0;
+            right: 0;
+            height: 56px;
+            backdrop-filter: blur(20px) saturate(1.8);
+            -webkit-backdrop-filter: blur(20px) saturate(1.8);
+            background: rgba(250, 246, 239, 0.85);
+            border-bottom: 1px solid rgba(232, 222, 208, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            z-index: 90;
+        }
+        
+        .nav-left, .nav-right {
+            font-size: 17px;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .nav-title {
+            font-size: 17px;
+            font-weight: 600;
+        }
+        
+        .scroll-container {
+            position: absolute;
+            top: 110px;
+            left: 0;
+            right: 0;
+            bottom: 34px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .form {
+            padding: 20px 16px 80px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        
+        .form-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .form-label {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .text-field {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 17px;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            outline: none;
+        }
+        
+        .text-field:focus {
+            border-color: var(--accent);
+        }
+        
+        .text-field::placeholder {
+            color: var(--text-muted);
+        }
+        
+        .text-area {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .chip-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .chip {
+            padding: 8px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 16px;
+            font-size: 15px;
+            color: var(--text);
+            background: var(--surface);
+            cursor: pointer;
+        }
+        
+        .chip.selected {
+            background: var(--primary);
+            color: var(--primary-fg);
+            border-color: var(--primary);
+        }
+        
+        .segmented-control {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0;
+            background: var(--border);
+            border-radius: 10px;
+            padding: 2px;
+        }
+        
+        .segment {
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 15px;
+            text-align: center;
+            color: var(--text);
+            background: transparent;
+        }
+        
+        .segment.selected {
+            background: var(--surface);
+        }
+        
+        .home-indicator {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 134px;
+            height: 5px;
+            background: var(--text);
+            border-radius: 3px;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body>
+    <div class="status-bar">
+        <div class="status-left">
+            <span class="time">9:41</span>
+        </div>
+        <div class="status-right">
+            <div class="signal-dots">
+                <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="wifi"></div>
+            <div class="battery"><div class="battery-fill"></div></div>
+        </div>
+    </div>
+    
+    <div class="nav-bar">
+        <a href="#" class="nav-left">Cancel</a>
+        <div class="nav-title">Add Restaurant</div>
+        <a href="#" class="nav-right">Save</a>
+    </div>
+    
+    <div class="scroll-container">
+        <div class="form">
+            <div class="form-section">
+                <label class="form-label">Restaurant Name *</label>
+                <input type="text" class="text-field" placeholder="e.g., Chez Panisse">
+            </div>
+            
+            <div class="form-section">
+                <label class="form-label">Cuisine</label>
+                <div class="chip-grid">
+                    <div class="chip selected">Italian</div>
+                    <div class="chip selected">French</div>
+                    <div class="chip">Japanese</div>
+                    <div class="chip">Mexican</div>
+                    <div class="chip">American</div>
+                    <div class="chip">Thai</div>
+                    <div class="chip">Other</div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <label class="form-label">Neighborhood</label>
+                <input type="text" class="text-field" placeholder="e.g., North Beach">
+            </div>
+            
+            <div class="form-section">
+                <label class="form-label">City *</label>
+                <input type="text" class="text-field" placeholder="e.g., San Francisco" value="San Francisco">
+            </div>
+            
+            <div class="form-section">
+                <label class="form-label">Coverage Status</label>
+                <div class="segmented-control">
+                    <div class="segment selected">Want to Visit</div>
+                    <div class="segment">Visited</div>
+                </div>
+                <div class="segmented-control">
+                    <div class="segment">Reviewed</div>
+                    <div class="segment">Published</div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <label class="form-label">Source</label>
+                <input type="text" class="text-field" placeholder="Who recommended this" value="Newsletter — Eater SF">
+            </div>
+            
+            <div class="form-section">
+                <label class="form-label">Notes</label>
+                <textarea class="text-field text-area" placeholder="Why you saved this, what to try, who recommended it..."></textarea>
+            </div>
+            
+            <div class="form-section">
+                <label class="form-label">Tags</label>
+                <input type="text" class="text-field" placeholder="Comma-separated, e.g., brunch, date-night">
+            </div>
+        </div>
+    </div>
+    
+    <div class="home-indicator"></div>
+</body>
+</html>

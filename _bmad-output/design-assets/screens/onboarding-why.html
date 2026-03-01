@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=390">
+    <title>Cularis - Onboarding WHY</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=DM+Sans:wght@400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --background: #FAF6EF;
+            --surface: #FFFFFF;
+            --primary: #8B2635;
+            --primary-fg: #FFFFFF;
+            --accent: #C4973D;
+            --text: #1A1208;
+            --text-muted: #8B7B6A;
+            --border: #E8DED0;
+        }
+        
+        body {
+            width: 390px;
+            height: 844px;
+            background: var(--background);
+            font-family: 'DM Sans', -apple-system, system-ui, sans-serif;
+            color: var(--text);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* iOS Status Bar */
+        .status-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 54px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            padding: 0 24px 8px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text);
+            z-index: 100;
+        }
+        
+        .status-left { display: flex; align-items: center; }
+        .time { letter-spacing: -0.3px; }
+        .status-right { 
+            display: flex; 
+            align-items: center; 
+            gap: 6px;
+        }
+        
+        /* Signal dots */
+        .signal-dots {
+            display: flex;
+            gap: 2px;
+        }
+        .signal-dots span {
+            width: 3px;
+            height: 3px;
+            background: var(--text);
+            border-radius: 50%;
+        }
+        
+        /* WiFi icon (simplified) */
+        .wifi {
+            width: 15px;
+            height: 11px;
+            position: relative;
+        }
+        .wifi::before,
+        .wifi::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 2px solid var(--text);
+            border-bottom: none;
+            border-radius: 50% 50% 0 0;
+        }
+        .wifi::before {
+            width: 14px;
+            height: 10px;
+        }
+        .wifi::after {
+            width: 8px;
+            height: 6px;
+        }
+        
+        /* Battery */
+        .battery {
+            width: 24px;
+            height: 11px;
+            border: 1.5px solid var(--text);
+            border-radius: 2.5px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 2px;
+        }
+        .battery::after {
+            content: '';
+            width: 2px;
+            height: 6px;
+            background: var(--text);
+            border-radius: 0 1px 1px 0;
+            position: absolute;
+            right: -3.5px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .battery-fill {
+            height: 100%;
+            background: var(--text);
+            border-radius: 1px;
+            width: 100%;
+        }
+        
+        /* Content Container */
+        .content {
+            position: absolute;
+            top: 54px;
+            left: 0;
+            right: 0;
+            bottom: 34px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0 32px;
+        }
+        
+        /* Skip button */
+        .skip-btn {
+            position: absolute;
+            top: 12px;
+            right: 24px;
+            font-size: 15px;
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+        
+        /* App Icon */
+        .app-icon {
+            width: 120px;
+            height: 120px;
+            background: var(--primary);
+            border-radius: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 24px rgba(139, 38, 53, 0.2);
+        }
+        
+        .app-icon svg {
+            width: 64px;
+            height: 64px;
+            fill: var(--primary-fg);
+        }
+        
+        /* Headline */
+        .headline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 600;
+            line-height: 1.2;
+            text-align: center;
+            margin-bottom: 24px;
+            max-width: 320px;
+        }
+        
+        /* Benefits list */
+        .benefits {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+        
+        .benefit-item {
+            font-size: 17px;
+            line-height: 1.4;
+            color: var(--text-muted);
+            text-align: center;
+            max-width: 320px;
+        }
+        
+        /* CTA Button */
+        .cta-button {
+            width: 100%;
+            max-width: 320px;
+            height: 50px;
+            background: var(--primary);
+            color: var(--primary-fg);
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 600;
+            font-family: 'DM Sans', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgba(139, 38, 53, 0.15);
+        }
+        
+        /* Page Indicator */
+        .page-indicator {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+        }
+        
+        .page-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--border);
+        }
+        
+        .page-dot.active {
+            background: var(--primary);
+        }
+        
+        /* Home Indicator */
+        .home-indicator {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 134px;
+            height: 5px;
+            background: var(--text);
+            border-radius: 3px;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body>
+    <!-- iOS Status Bar -->
+    <div class="status-bar">
+        <div class="status-left">
+            <span class="time">9:41</span>
+        </div>
+        <div class="status-right">
+            <div class="signal-dots">
+                <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="wifi"></div>
+            <div class="battery"><div class="battery-fill"></div></div>
+        </div>
+    </div>
+    
+    <!-- Content -->
+    <div class="content">
+        <a href="#" class="skip-btn">Skip</a>
+        
+        <div class="app-icon">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                <!-- Fork -->
+                <path d="M20 12 L20 28 L18 30 L18 48 L20 50 L22 50 L24 48 L24 30 L22 28 L22 12 M18 12 L18 20 M24 12 L24 20"/>
+                <!-- Knife -->
+                <path d="M40 12 L40 48 L42 50 L44 50 L46 48 L46 12 M42 12 L42 24"/>
+                <!-- Notepad lines (simplified) -->
+                <rect x="14" y="54" width="36" height="2" rx="1"/>
+                <rect x="18" y="58" width="28" height="2" rx="1"/>
+            </svg>
+        </div>
+        
+        <h1 class="headline">Your Professional Restaurant Research Corpus</h1>
+        
+        <div class="benefits">
+            <div class="benefit-item">Track 200+ restaurants with professional fields</div>
+            <div class="benefit-item">Never lose where you heard about a spot</div>
+            <div class="benefit-item">Export ready-to-publish lists in seconds</div>
+        </div>
+        
+        <a href="#" class="cta-button">Get Started</a>
+    </div>
+    
+    <!-- Page Indicator -->
+    <div class="page-indicator">
+        <div class="page-dot active"></div>
+        <div class="page-dot"></div>
+        <div class="page-dot"></div>
+    </div>
+    
+    <!-- Home Indicator -->
+    <div class="home-indicator"></div>
+</body>
+</html>

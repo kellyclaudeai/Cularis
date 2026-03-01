@@ -1,0 +1,108 @@
+{
+  "aesthetic": "Editorial Warmth — Clean, structured layouts with subtle warmth through typography and accent colors. Content-first professional tool optimized for food writers and restaurant critics.",
+  "viewports": "mobile-only",
+  "screens": {
+    "onboarding-why": "screens/onboarding-why-ios.png",
+    "onboarding-how": "screens/onboarding-how-ios.png",
+    "paywall": "screens/paywall-ios.png",
+    "home": "screens/home-ios.png",
+    "add-restaurant": "screens/add-restaurant-ios.png",
+    "settings": "screens/settings-ios.png"
+  },
+  "prototypes": {
+    "onboarding-why": "screens/onboarding-why.html",
+    "onboarding-how": "screens/onboarding-how.html",
+    "paywall": "screens/paywall.html",
+    "home": "screens/home.html",
+    "add-restaurant": "screens/add-restaurant.html",
+    "settings": "screens/settings.html"
+  },
+  "palette": {
+    "primary": {
+      "name": "Candlelight & Wine",
+      "rationale": "Evokes the warmth of a great restaurant experience while maintaining professional clarity. Wine-red primary signals curation and taste without being garish; warm cream backgrounds feel less clinical than stark white, more inviting for long research sessions. The palette passes WCAG AA and works beautifully in both light and dark modes.",
+      "colors": {
+        "background": "#FAF6EF",
+        "surface": "#FFFFFF",
+        "primary": "#8B2635",
+        "primaryForeground": "#FFFFFF",
+        "accent": "#C4973D",
+        "text": "#1A1208",
+        "textMuted": "#8B7B6A",
+        "border": "#E8DED0"
+      }
+    },
+    "alternate1": {
+      "name": "Ink & Paper",
+      "rationale": "For users who prefer maximum readability — traditional editorial black-on-white with a classic blue accent. Think New York Times editorial clarity. No warmth, pure function. Perfect for critics who want zero distraction from their restaurant data.",
+      "colors": {
+        "background": "#FFFFFF",
+        "surface": "#F8F8F8",
+        "primary": "#1A1A1A",
+        "primaryForeground": "#FFFFFF",
+        "accent": "#0066CC",
+        "text": "#000000",
+        "textMuted": "#666666",
+        "border": "#E0E0E0"
+      }
+    },
+    "alternate2": {
+      "name": "Forest & Parchment",
+      "rationale": "Organic, earthy palette for culinary professionals who work with farm-to-table concepts. Deep forest green signals sustainability and natural ingredients; parchment background feels handcrafted. More personality than Ink & Paper, but still professional and restrained.",
+      "colors": {
+        "background": "#F5F3ED",
+        "surface": "#FFFFFF",
+        "primary": "#2D5016",
+        "primaryForeground": "#FFFFFF",
+        "accent": "#8BA16C",
+        "text": "#1F1F1F",
+        "textMuted": "#6B6B6B",
+        "border": "#D9D5CA"
+      }
+    }
+  },
+  "typography": {
+    "primary": {
+      "name": "Cormorant Garamond & DM Sans",
+      "rationale": "Cormorant Garamond brings editorial refinement for headings — signals quality and curation without being pretentious. DM Sans is clean, highly legible for data-heavy lists. The pairing balances warmth (serif headlines) with clarity (sans body). Works perfectly for professional food writers who need both gravitas and readability.",
+      "display": {
+        "family": "Cormorant Garamond",
+        "weight": "600",
+        "source": "Google Fonts"
+      },
+      "body": {
+        "family": "DM Sans",
+        "weight": "400",
+        "source": "Google Fonts"
+      }
+    },
+    "alternate1": {
+      "name": "Playfair Display & Source Sans 3",
+      "rationale": "More traditional editorial — for critics who want maximum literary gravitas. Playfair Display is elegant, timeless, and immediately signals 'serious publication'. Source Sans 3 is clean and professional. This pairing says 'Michelin Guide' more than 'newsletter'.",
+      "display": {
+        "family": "Playfair Display",
+        "weight": "700",
+        "source": "Google Fonts"
+      },
+      "body": {
+        "family": "Source Sans 3",
+        "weight": "400",
+        "source": "Google Fonts"
+      }
+    },
+    "alternate2": {
+      "name": "SF Pro Display & SF Pro",
+      "rationale": "Fully native iOS — for users who prefer Apple's design language end-to-end. No custom fonts, no Google Fonts overhead. SF Pro is optimized for iOS readability at every size and weight. The most 'Apple-like' option, best for users who want Cularis to feel like a first-party Apple app.",
+      "display": {
+        "family": "SF Pro Display",
+        "weight": "600",
+        "source": "system"
+      },
+      "body": {
+        "family": "SF Pro",
+        "weight": "400",
+        "source": "system"
+      }
+    }
+  }
+}

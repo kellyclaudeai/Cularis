@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=390">
+    <title>Cularis - Paywall</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=DM+Sans:wght@400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --background: #FAF6EF;
+            --surface: #FFFFFF;
+            --primary: #8B2635;
+            --primary-fg: #FFFFFF;
+            --accent: #C4973D;
+            --text: #1A1208;
+            --text-muted: #8B7B6A;
+            --border: #E8DED0;
+        }
+        
+        body {
+            width: 390px;
+            height: 844px;
+            background: var(--background);
+            font-family: 'DM Sans', -apple-system, system-ui, sans-serif;
+            color: var(--text);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* iOS Status Bar */
+        .status-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 54px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            padding: 0 24px 8px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text);
+            z-index: 100;
+        }
+        
+        .status-left { display: flex; align-items: center; }
+        .time { letter-spacing: -0.3px; }
+        .status-right { display: flex; align-items: center; gap: 6px; }
+        
+        .signal-dots { display: flex; gap: 2px; }
+        .signal-dots span {
+            width: 3px;
+            height: 3px;
+            background: var(--text);
+            border-radius: 50%;
+        }
+        
+        .wifi {
+            width: 15px;
+            height: 11px;
+            position: relative;
+        }
+        .wifi::before,
+        .wifi::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 2px solid var(--text);
+            border-bottom: none;
+            border-radius: 50% 50% 0 0;
+        }
+        .wifi::before { width: 14px; height: 10px; }
+        .wifi::after { width: 8px; height: 6px; }
+        
+        .battery {
+            width: 24px;
+            height: 11px;
+            border: 1.5px solid var(--text);
+            border-radius: 2.5px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 2px;
+        }
+        .battery::after {
+            content: '';
+            width: 2px;
+            height: 6px;
+            background: var(--text);
+            border-radius: 0 1px 1px 0;
+            position: absolute;
+            right: -3.5px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .battery-fill {
+            height: 100%;
+            background: var(--text);
+            border-radius: 1px;
+            width: 100%;
+        }
+        
+        /* Scrollable Content */
+        .scroll-container {
+            position: absolute;
+            top: 54px;
+            left: 0;
+            right: 0;
+            bottom: 34px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .content {
+            padding: 32px 24px 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        /* App Icon */
+        .app-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            box-shadow: 0 6px 16px rgba(139, 38, 53, 0.2);
+        }
+        
+        .app-icon svg {
+            width: 44px;
+            height: 44px;
+            fill: var(--primary-fg);
+        }
+        
+        /* Headline */
+        .headline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        
+        .subhead {
+            font-size: 17px;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 32px;
+            line-height: 1.4;
+        }
+        
+        /* Benefits */
+        .benefits {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 32px;
+            width: 100%;
+            max-width: 326px;
+        }
+        
+        .benefit {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            font-size: 15px;
+            line-height: 1.4;
+        }
+        
+        .benefit-icon {
+            width: 20px;
+            height: 20px;
+            color: var(--accent);
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+        
+        /* Tier Cards */
+        .tiers {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            max-width: 342px;
+            margin-bottom: 24px;
+        }
+        
+        .tier-card {
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .tier-card.selected {
+            border-color: var(--primary);
+            border-width: 2px;
+        }
+        
+        .tier-card.hero {
+            border-color: var(--primary);
+            border-width: 2px;
+            box-shadow: 0 4px 16px rgba(139, 38, 53, 0.12);
+        }
+        
+        .best-value {
+            position: absolute;
+            top: -10px;
+            right: 16px;
+            background: var(--accent);
+            color: var(--primary-fg);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 12px;
+        }
+        
+        .tier-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+        
+        .tier-name {
+            font-size: 17px;
+            font-weight: 600;
+        }
+        
+        .checkmark {
+            width: 24px;
+            height: 24px;
+            color: var(--primary);
+        }
+        
+        .tier-price {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .tier-card:not(.hero) .tier-price {
+            font-size: 20px;
+        }
+        
+        .tier-subtext {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        
+        /* CTA Button */
+        .cta-button {
+            width: 100%;
+            max-width: 342px;
+            height: 50px;
+            background: var(--primary);
+            color: var(--primary-fg);
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 600;
+            font-family: 'DM Sans', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgba(139, 38, 53, 0.15);
+            margin-bottom: 24px;
+        }
+        
+        /* Footer */
+        .footer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            max-width: 342px;
+        }
+        
+        .restore-btn {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+        
+        .disclosure {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-align: center;
+            line-height: 1.4;
+            opacity: 0.8;
+        }
+        
+        .legal-links {
+            display: flex;
+            gap: 4px;
+            font-size: 12px;
+            color: var(--text-muted);
+            opacity: 0.8;
+        }
+        
+        .legal-links a {
+            color: inherit;
+            text-decoration: none;
+        }
+        
+        /* Home Indicator */
+        .home-indicator {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 134px;
+            height: 5px;
+            background: var(--text);
+            border-radius: 3px;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body>
+    <!-- iOS Status Bar -->
+    <div class="status-bar">
+        <div class="status-left">
+            <span class="time">9:41</span>
+        </div>
+        <div class="status-right">
+            <div class="signal-dots">
+                <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="wifi"></div>
+            <div class="battery"><div class="battery-fill"></div></div>
+        </div>
+    </div>
+    
+    <!-- Scrollable Content -->
+    <div class="scroll-container">
+        <div class="content">
+            <div class="app-icon">
+                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 12 L20 28 L18 30 L18 48 L20 50 L22 50 L24 48 L24 30 L22 28 L22 12 M18 12 L18 20 M24 12 L24 20"/>
+                    <path d="M40 12 L40 48 L42 50 L44 50 L46 48 L46 12 M42 12 L42 24"/>
+                    <rect x="14" y="54" width="36" height="2" rx="1"/>
+                    <rect x="18" y="58" width="28" height="2" rx="1"/>
+                </svg>
+            </div>
+            
+            <h1 class="headline">Unlock Unlimited Restaurants</h1>
+            <p class="subhead">Track unlimited restaurants and export in any format</p>
+            
+            <div class="benefits">
+                <div class="benefit">
+                    <svg class="benefit-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="10" cy="10" r="8"/>
+                        <path d="M6 10 L9 13 L14 7"/>
+                    </svg>
+                    <span>Unlimited restaurant records</span>
+                </div>
+                <div class="benefit">
+                    <svg class="benefit-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="10" cy="10" r="8"/>
+                        <path d="M6 10 L9 13 L14 7"/>
+                    </svg>
+                    <span>All export formats (Markdown, CSV, PDF)</span>
+                </div>
+                <div class="benefit">
+                    <svg class="benefit-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="10" cy="10" r="8"/>
+                        <path d="M6 10 L9 13 L14 7"/>
+                    </svg>
+                    <span>Bulk operations (batch tag, batch status)</span>
+                </div>
+                <div class="benefit">
+                    <svg class="benefit-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="10" cy="10" r="8"/>
+                        <path d="M6 10 L9 13 L14 7"/>
+                    </svg>
+                    <span>Priority support</span>
+                </div>
+            </div>
+            
+            <div class="tiers">
+                <div class="tier-card hero selected">
+                    <div class="best-value">Best Value</div>
+                    <div class="tier-header">
+                        <div class="tier-name">Annual</div>
+                        <svg class="checkmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M8 12 L11 15 L16 9"/>
+                        </svg>
+                    </div>
+                    <div class="tier-price">$149.99</div>
+                    <div class="tier-subtext">Just $12.50/month</div>
+                </div>
+                
+                <div class="tier-card">
+                    <div class="tier-header">
+                        <div class="tier-name">Monthly</div>
+                    </div>
+                    <div class="tier-price">$19.99</div>
+                    <div class="tier-subtext">per month</div>
+                </div>
+                
+                <div class="tier-card">
+                    <div class="tier-header">
+                        <div class="tier-name">Weekly</div>
+                    </div>
+                    <div class="tier-price">$7.99</div>
+                    <div class="tier-subtext">per week</div>
+                </div>
+            </div>
+            
+            <a href="#" class="cta-button">Subscribe</a>
+            
+            <div class="footer">
+                <a href="#" class="restore-btn">Restore Purchases</a>
+                <p class="disclosure">Subscription auto-renews. Cancel anytime in Settings.</p>
+                <div class="legal-links">
+                    <a href="#">Privacy Policy</a>
+                    <span>·</span>
+                    <a href="#">Terms of Use</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Home Indicator -->
+    <div class="home-indicator"></div>
+</body>
+</html>

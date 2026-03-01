@@ -1,0 +1,62 @@
+name: Cularis
+options:
+  bundleIdPrefix: com.kellyclaudeai
+  deploymentTarget:
+    iOS: "18.0"
+  xcodeVersion: "16.0"
+  
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_STRICT_CONCURRENCY: complete
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+targets:
+  Cularis:
+    type: application
+    platform: iOS
+    sources:
+      - path: Cularis
+        excludes:
+          - "**/.DS_Store"
+    resources:
+      - path: Cularis/Resources/Assets.xcassets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kellyclaudeai.cularis
+        INFOPLIST_FILE: Cularis/Resources/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+    dependencies:
+      - package: Supabase
+        products:
+          - Supabase
+          - Auth
+          - PostgREST
+          - Realtime
+    scheme:
+      testTargets:
+        - CularisTests
+        - name: CularisTests
+          parallelizable: true
+          randomExecutionOrder: true
+  
+  CularisTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - CularisTests
+    dependencies:
+      - target: Cularis
+        embed: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kellyclaudeai.cularis.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+packages:
+  Supabase:
+    url: https://github.com/supabase/supabase-swift
+    from: "2.5.0"

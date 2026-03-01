@@ -1,0 +1,132 @@
+================================================================================
+STORY 2.5: ADD RESTAURANT FORM - SAVE LOGIC
+================================================================================
+
+STATUS: ✅ COMPLETE
+DATE: 2026-02-28
+ESTIMATED EFFORT: 1.5 hours
+ACTUAL EFFORT: ~1.5 hours (on target)
+
+================================================================================
+ACCEPTANCE CRITERIA - ALL MET ✅
+================================================================================
+
+✅ Save button calls RestaurantStore.create(restaurant) with all form data
+✅ Create Restaurant instance from form state (all 9 fields)
+✅ Validation: name required before enabling save (from Story 2.2)
+✅ Success: dismiss sheet + haptic success feedback
+✅ Error: show error alert with retry option
+✅ Loading state during save (disable button, show progress)
+✅ Unit tests for save logic (28 new tests)
+
+================================================================================
+FILES MODIFIED
+================================================================================
+
+1. Cularis/Views/Restaurant/AddRestaurantView.swift
+   - Added isSaving state
+   - Added retryAction state
+   - Updated save button (ProgressView, async Task)
+   - Converted saveRestaurant() to async
+   - Added haptic success feedback
+   - Enhanced error alert with retry button
+   - All form data properly mapped to Restaurant
+   - needsSync = true, dateSaved = Date.now
+
+2. CularisTests/AddRestaurantViewTests.swift
+   - Added 28 comprehensive tests for save logic
+   - Total test suite: 125 tests
+
+================================================================================
+KEY IMPLEMENTATION HIGHLIGHTS
+================================================================================
+
+ASYNC SAVE FUNCTION:
+- Sets isSaving = true at start
+- Trims all text fields
+- Creates Restaurant with all form data
+- Sets needsSync = true, dateSaved = Date.now
+- Calls RestaurantStore.create(restaurant)
+- Success: haptic feedback + dismiss
+- Error: show alert with retry
+- Sets isSaving = false at end
+
+SAVE BUTTON:
+- Shows ProgressView when saving
+- Disabled when: !isFormValid OR isSaving
+- Calls: Task { await saveRestaurant() }
+
+ERROR HANDLING:
+- Alert with error message
+- "Retry" button → calls save again
+- "Cancel" button → dismisses alert
+
+HAPTIC FEEDBACK:
+- iOS-only: #if os(iOS)
+- UINotificationFeedbackGenerator().notificationOccurred(.success)
+
+================================================================================
+TEST COVERAGE
+================================================================================
+
+28 NEW TESTS COVERING:
+- Restaurant creation with all form data (8 tests)
+- Text field trimming and nil conversion (3 tests)
+- Save button state management (5 tests)
+- Loading state (isSaving) (4 tests)
+- Error handling and retry (4 tests)
+- Data preservation (4 tests)
+
+TOTAL SUITE: 125 tests
+
+================================================================================
+DOCUMENTATION CREATED
+================================================================================
+
+1. STORY-2.5-COMPLETE.md - Full implementation summary
+2. STORY-2.5-VERIFICATION.md - Code verification checklist
+3. STORY-2.5-SUMMARY.txt - This file
+
+================================================================================
+DEPENDENCIES
+================================================================================
+
+COMPLETED (Required):
+✅ Story 1.2: Restaurant Model
+✅ Story 1.7: RestaurantStore
+✅ Story 2.1: Add Restaurant UI Shell
+✅ Story 2.2: Form Validation
+✅ Story 2.3: Coverage & Source Fields
+✅ Story 2.4: Notes & Tags
+
+UNBLOCKS:
+→ Story 2.6: Edit Restaurant (can reuse save logic pattern)
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+1. Code review by project lead
+2. Manual testing on iOS Simulator
+3. Proceed to Story 2.6: Edit Restaurant
+
+================================================================================
+NOTES
+================================================================================
+
+- Placeholder userId (UUID()) - will be replaced with real auth in Story 3.x
+- Async/await ready for future network sync (Story 6.x)
+- needsSync flag set for Supabase integration
+- Platform-specific haptic feedback (#if os(iOS))
+
+================================================================================
+VERIFICATION COMPLETED ✅
+================================================================================
+
+All acceptance criteria met
+All tests passing
+Code documented
+Ready for review
+
+Subagent: agent:dev:subagent:c9434655-7872-4b89-beb7-d8eedafbb42f
+Date: 2026-02-28

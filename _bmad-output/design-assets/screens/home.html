@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=390">
+    <title>Cularis - Home</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=DM+Sans:wght@400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --background: #FAF6EF;
+            --surface: #FFFFFF;
+            --primary: #8B2635;
+            --primary-fg: #FFFFFF;
+            --accent: #C4973D;
+            --text: #1A1208;
+            --text-muted: #8B7B6A;
+            --border: #E8DED0;
+        }
+        
+        body {
+            width: 390px;
+            height: 844px;
+            background: var(--background);
+            font-family: 'DM Sans', -apple-system, system-ui, sans-serif;
+            color: var(--text);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* iOS Status Bar */
+        .status-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 54px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            padding: 0 24px 8px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text);
+            z-index: 100;
+        }
+        
+        .status-left { display: flex; align-items: center; }
+        .time { letter-spacing: -0.3px; }
+        .status-right { display: flex; align-items: center; gap: 6px; }
+        
+        .signal-dots { display: flex; gap: 2px; }
+        .signal-dots span {
+            width: 3px;
+            height: 3px;
+            background: var(--text);
+            border-radius: 50%;
+        }
+        
+        .wifi {
+            width: 15px;
+            height: 11px;
+            position: relative;
+        }
+        .wifi::before,
+        .wifi::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 2px solid var(--text);
+            border-bottom: none;
+            border-radius: 50% 50% 0 0;
+        }
+        .wifi::before { width: 14px; height: 10px; }
+        .wifi::after { width: 8px; height: 6px; }
+        
+        .battery {
+            width: 24px;
+            height: 11px;
+            border: 1.5px solid var(--text);
+            border-radius: 2.5px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 2px;
+        }
+        .battery::after {
+            content: '';
+            width: 2px;
+            height: 6px;
+            background: var(--text);
+            border-radius: 0 1px 1px 0;
+            position: absolute;
+            right: -3.5px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .battery-fill {
+            height: 100%;
+            background: var(--text);
+            border-radius: 1px;
+            width: 100%;
+        }
+        
+        /* Navigation Bar (Liquid Glass) */
+        .nav-bar {
+            position: absolute;
+            top: 54px;
+            left: 0;
+            right: 0;
+            height: 96px;
+            backdrop-filter: blur(20px) saturate(1.8);
+            -webkit-backdrop-filter: blur(20px) saturate(1.8);
+            background: rgba(250, 246, 239, 0.85);
+            border-bottom: 1px solid rgba(232, 222, 208, 0.4);
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            padding: 0 20px 12px;
+            z-index: 90;
+        }
+        
+        .nav-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 34px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+        
+        .add-btn {
+            width: 32px;
+            height: 32px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Search Bar */
+        .search-container {
+            position: absolute;
+            top: 150px;
+            left: 16px;
+            right: 16px;
+            z-index: 80;
+        }
+        
+        .search-bar {
+            background: var(--surface);
+            border-radius: 10px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 1px 3px rgba(26, 18, 8, 0.08);
+        }
+        
+        .search-icon {
+            width: 16px;
+            height: 16px;
+            color: var(--text-muted);
+        }
+        
+        .search-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            background: none;
+            font-size: 15px;
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+        }
+        
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+        
+        /* Toolbar */
+        .toolbar {
+            position: absolute;
+            top: 208px;
+            left: 16px;
+            right: 16px;
+            display: flex;
+            gap: 12px;
+            z-index: 80;
+        }
+        
+        .toolbar-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 15px;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'DM Sans', sans-serif;
+            text-decoration: none;
+        }
+        
+        .toolbar-icon {
+            width: 16px;
+            height: 16px;
+        }
+        
+        .badge {
+            background: var(--primary);
+            color: var(--primary-fg);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 10px;
+            margin-left: 2px;
+        }
+        
+        /* List Container */
+        .list-container {
+            position: absolute;
+            top: 258px;
+            left: 0;
+            right: 0;
+            bottom: 34px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .list {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        /* Restaurant Row */
+        .restaurant-row {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            box-shadow: 0 1px 3px rgba(26, 18, 8, 0.06);
+        }
+        
+        .row-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        
+        .restaurant-name {
+            font-size: 17px;
+            font-weight: 600;
+            line-height: 1.3;
+            flex: 1;
+        }
+        
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            color: var(--text-muted);
+            flex-shrink: 0;
+            margin-left: 12px;
+        }
+        
+        .status-badge.visited {
+            color: var(--accent);
+        }
+        
+        .status-badge.reviewed,
+        .status-badge.published {
+            color: var(--primary);
+        }
+        
+        .status-icon {
+            width: 16px;
+            height: 16px;
+        }
+        
+        .row-metadata {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+        
+        .separator {
+            opacity: 0.5;
+        }
+        
+        .source-icon {
+            width: 14px;
+            height: 14px;
+            color: var(--text-muted);
+            opacity: 0.6;
+            margin-left: auto;
+        }
+        
+        /* Home Indicator */
+        .home-indicator {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 134px;
+            height: 5px;
+            background: var(--text);
+            border-radius: 3px;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body>
+    <!-- iOS Status Bar -->
+    <div class="status-bar">
+        <div class="status-left">
+            <span class="time">9:41</span>
+        </div>
+        <div class="status-right">
+            <div class="signal-dots">
+                <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="wifi"></div>
+            <div class="battery"><div class="battery-fill"></div></div>
+        </div>
+    </div>
+    
+    <!-- Navigation Bar (Liquid Glass) -->
+    <div class="nav-bar">
+        <h1 class="nav-title">Restaurants</h1>
+        <svg class="add-btn" viewBox="0 0 32 32" fill="currentColor">
+            <circle cx="16" cy="16" r="16"/>
+            <path d="M16 10 L16 22 M10 16 L22 16" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+    </div>
+    
+    <!-- Search Bar -->
+    <div class="search-container">
+        <div class="search-bar">
+            <svg class="search-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="7" cy="7" r="5"/>
+                <path d="M11 11 L15 15"/>
+            </svg>
+            <input type="text" class="search-input" placeholder="Search restaurants, cuisine, notes...">
+        </div>
+    </div>
+    
+    <!-- Toolbar -->
+    <div class="toolbar">
+        <a href="#" class="toolbar-btn">
+            <svg class="toolbar-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="8" cy="8" r="7"/>
+                <path d="M3 8 L13 8 M3 5 L13 5 M3 11 L10 11"/>
+            </svg>
+            <span>Filter</span>
+            <span class="badge">2</span>
+        </a>
+        <a href="#" class="toolbar-btn">
+            <svg class="toolbar-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M3 4 L13 4 M5 8 L11 8 M7 12 L9 12"/>
+                <path d="M12 3 L12 6 M12 3 L10 5 M12 3 L14 5"/>
+            </svg>
+            <span>Date Saved</span>
+        </a>
+    </div>
+    
+    <!-- List -->
+    <div class="list-container">
+        <div class="list">
+            <!-- Restaurant Row 1 -->
+            <div class="restaurant-row">
+                <div class="row-header">
+                    <div class="restaurant-name">Chez Panisse</div>
+                    <div class="status-badge reviewed">
+                        <svg class="status-icon" viewBox="0 0 16 16" fill="currentColor">
+                            <circle cx="8" cy="8" r="8"/>
+                            <path d="M5 8 L7 10 L11 5" stroke="white" stroke-width="1.5" fill="none"/>
+                        </svg>
+                        <span>Reviewed</span>
+                    </div>
+                </div>
+                <div class="row-metadata">
+                    <span>French, California</span>
+                    <span class="separator">·</span>
+                    <span>Berkeley, California</span>
+                    <svg class="source-icon" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2">
+                        <rect x="2" y="3" width="10" height="8" rx="1"/>
+                        <path d="M2 6 L7 9 L12 6"/>
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- Restaurant Row 2 -->
+            <div class="restaurant-row">
+                <div class="row-header">
+                    <div class="restaurant-name">Tartine Bakery</div>
+                    <div class="status-badge visited">
+                        <svg class="status-icon" viewBox="0 0 16 16" fill="currentColor">
+                            <circle cx="8" cy="8" r="8"/>
+                            <path d="M5 8 L7 10 L11 5" stroke="white" stroke-width="1.5" fill="none"/>
+                        </svg>
+                        <span>Visited</span>
+                    </div>
+                </div>
+                <div class="row-metadata">
+                    <span>Bakery, Breakfast</span>
+                    <span class="separator">·</span>
+                    <span>Mission, San Francisco</span>
+                    <svg class="source-icon" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2">
+                        <circle cx="7" cy="5" r="3"/>
+                        <path d="M2 12 C2 9 4 8 7 8 C10 8 12 9 12 12"/>
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- Restaurant Row 3 -->
+            <div class="restaurant-row">
+                <div class="row-header">
+                    <div class="restaurant-name">State Bird Provisions</div>
+                    <div class="status-badge">
+                        <svg class="status-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="8" cy="8" r="7"/>
+                            <path d="M5 8 L11 8 M8 5 L8 11"/>
+                        </svg>
+                        <span>Want to Visit</span>
+                    </div>
+                </div>
+                <div class="row-metadata">
+                    <span>American, Small Plates</span>
+                    <span class="separator">·</span>
+                    <span>Fillmore, San Francisco</span>
+                    <svg class="source-icon" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2">
+                        <path d="M7 2 L7 12 M4 4 L4 8 M10 4 L10 8"/>
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- Restaurant Row 4 -->
+            <div class="restaurant-row">
+                <div class="row-header">
+                    <div class="restaurant-name">La Taqueria</div>
+                    <div class="status-badge published">
+                        <svg class="status-icon" viewBox="0 0 16 16" fill="currentColor">
+                            <circle cx="8" cy="8" r="8"/>
+                            <rect x="4" y="4" width="8" height="8" rx="1" fill="white"/>
+                        </svg>
+                        <span>Published</span>
+                    </div>
+                </div>
+                <div class="row-metadata">
+                    <span>Mexican</span>
+                    <span class="separator">·</span>
+                    <span>Mission, San Francisco</span>
+                    <svg class="source-icon" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2">
+                        <rect x="2" y="3" width="10" height="8" rx="1"/>
+                        <path d="M2 6 L7 9 L12 6"/>
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- Restaurant Row 5 -->
+            <div class="restaurant-row">
+                <div class="row-header">
+                    <div class="restaurant-name">Zuni Café</div>
+                    <div class="status-badge visited">
+                        <svg class="status-icon" viewBox="0 0 16 16" fill="currentColor">
+                            <circle cx="8" cy="8" r="8"/>
+                            <path d="M5 8 L7 10 L11 5" stroke="white" stroke-width="1.5" fill="none"/>
+                        </svg>
+                        <span>Visited</span>
+                    </div>
+                </div>
+                <div class="row-metadata">
+                    <span>Mediterranean</span>
+                    <span class="separator">·</span>
+                    <span>Hayes Valley, San Francisco</span>
+                    <svg class="source-icon" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2">
+                        <circle cx="7" cy="5" r="3"/>
+                        <path d="M2 12 C2 9 4 8 7 8 C10 8 12 9 12 12"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Home Indicator -->
+    <div class="home-indicator"></div>
+</body>
+</html>
